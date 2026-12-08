@@ -2,7 +2,7 @@
 .bg-swoosh { position: absolute; left: -2%; right: -2%; top: 50%; height: 380px; transform: translate(0px, -50%); z-index: 0; background-image: url('https://cdn.prod.website-files.com/6b17d339289e26848f5b07be/6b17d7cba1c8f58ca1139c32_bg-wing-swoosh.svg'); background-size: 100% 100%; background-repeat: no-repeat; opacity: 0.35; pointer-events: none; }
 .trackman-grid { position: relative; z-index: 1; display: flex; align-items: center; justify-content: space-between; column-gap: 60px; row-gap: 48px; }
 .trackman-text { width: 420px; flex-shrink: 0; }
-.heading-xl { margin-top: 0; margin-bottom: 14px; font-family: var(--font-heading); font-weight: 400; font-size: 62px; line-height: 1.05; }
+.heading-xl { margin-top: 0; margin-bottom: 8px; font-family: var(--font-heading); font-weight: 400; font-size: 40px; line-height: 1.5; }
 .trackman-sub { margin-bottom: 36px; font-size: 15px; line-height: 1.4; color: var(--gold); }
 .callout { margin-bottom: 28px; padding-top: 6px; padding-bottom: 6px; padding-left: 16px; border-left: 3px solid var(--navy-light); font-size: 15px; line-height: 1.5; }
 .body-lg { margin-top: 0; margin-bottom: 28px; font-size: 17px; line-height: 1.2; }
@@ -12,11 +12,11 @@
 .price-card.is-members { background-image: url('https://cdn.prod.website-files.com/6b17d339289e26848f5b07be/6b17d7cbf9cdf11ef92e9421_card-memberships.webp'); }
 .price-card-shade { position: absolute; top: 0; left: 0; right: 0; bottom: 0; background-image: linear-gradient(180deg, rgba(14,18,32,0) 40%, rgba(14,18,32,0.85) 100%); }
 .price-card-body { position: relative; padding-left: 25px; padding-right: 25px; padding-bottom: 26px; }
-.price-label { margin-bottom: 4px; font-size: 11px; line-height: 1.3; text-transform: uppercase; }
+.price-label { margin-bottom: 8px; font-size: 11px; line-height: 1.3; text-transform: uppercase; }
 .price-row { display: flex; align-items: baseline; column-gap: 6px; margin-bottom: 10px; color: var(--gold); }
-.price-amount { font-family: var(--font-heading); font-size: 46px; line-height: 1; }
+.price-amount { font-family: var(--font-heading); font-size: 32px; line-height: 1.3; }
 .price-unit { font-size: 13px; }
 .price-rule { height: 1px; margin-bottom: 12px; background-color: var(--white); }
 .price-text { margin-top: 0; margin-bottom: 0; font-size: 15px; line-height: 1.15; }
-@media screen and (max-width: 991px) { .trackman-grid { flex-direction: column; align-items: flex-start; } .trackman-text { width: 100%; max-width: 560px; } .price-cards { width: 100%; justify-content: flex-start; } .price-card { width: 50%; } .heading-xl { font-size: 52px; } }
-@media screen and (max-width: 767px) { .section-trackman { padding-top: 72px; padding-bottom: 72px; } .heading-xl { font-size: 42px; } .price-cards { flex-direction: column; row-gap: 20px; } .price-card { width: 100%; height: 360px; } }
+@media screen and (max-width: 991px) { .trackman-grid { flex-direction: column; align-items: flex-start; } .trackman-text { width: 100%; max-width: 560px; } .price-cards { width: 100%; justify-content: flex-start; } .price-card { width: 50%; } .heading-xl { font-size: 36px; } }
+@media screen and (max-width: 767px) { .section-trackman { padding-top: 72px; padding-bottom: 72px; } .heading-xl { font-size: 32px; } .price-cards { flex-direction: column; row-gap: 20px; } .price-card { width: 100%; height: 360px; } }

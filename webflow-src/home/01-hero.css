@@ -1,6 +1,6 @@
 .page-wrapper { font-family: var(--font-body); color: var(--white); background-color: var(--navy); overflow: hidden; }
 .container { width: 100%; max-width: 1244px; margin-left: auto; margin-right: auto; padding-left: 24px; padding-right: 24px; }
-.hero { position: relative; min-height: 880px; display: flex; flex-direction: column; background-color: #0b0f0a; }
+.hero { position: relative; overflow: hidden; min-height: 880px; display: flex; flex-direction: column; background-color: #0b0f0a; }
 .hero-bg { position: absolute; top: 0; left: 0; right: 0; bottom: 0; z-index: 0; background-image: url('https://cdn.prod.website-files.com/6b17d339289e26848f5b07be/6b17d7ad74047af7beaa638c_hero-simulator-bay.webp'); background-size: cover; background-position: 50% 50%; }
 .hero-overlay { position: absolute; top: 0; left: 0; right: 0; bottom: 0; z-index: 1; background-image: linear-gradient(180deg, rgba(0,0,0,0.55) 0%, rgba(0,0,0,0.25) 45%, rgba(0,0,0,0.35) 100%); }
 .nav { position: relative; z-index: 2; padding-top: 44px; padding-bottom: 20px; }
@@ -14,7 +14,7 @@
 .nav-phone:hover { color: var(--gold); }
 .hero-content { position: relative; z-index: 2; flex-grow: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding-top: 40px; padding-bottom: 140px; }
 .hero-logo { width: 172px; height: auto; margin-bottom: 52px; }
-.hero-title { margin-top: 0; margin-bottom: 28px; font-family: var(--font-heading); font-weight: 400; font-size: 76px; line-height: 1.1; text-transform: uppercase; color: var(--white); letter-spacing: -0.01em; }
+.hero-title { margin-top: 0; margin-bottom: 28px; font-family: var(--font-heading); font-weight: 400; font-size: 55px; line-height: 1.45; text-transform: uppercase; color: var(--white); letter-spacing: -0.01em; }
 .text-gold { color: var(--gold); }
 .hero-features { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; column-gap: 12px; row-gap: 8px; margin-bottom: 40px; }
 .hero-feature { font-size: 15px; line-height: 1.4; color: var(--white); }
@@ -24,6 +24,6 @@
 .button:hover { background-color: var(--white); }
 .button.is-gold { background-color: var(--gold); color: var(--white); }
 .button.is-gold:hover { background-color: var(--gold-light); color: var(--navy); }
-@media screen and (max-width: 991px) { .hero { min-height: 760px; } .nav-menu { display: none; } .hero-title { font-size: 56px; } }
-@media screen and (max-width: 767px) { .hero { min-height: 680px; } .hero-title { font-size: 42px; } .hero-logo { width: 140px; margin-bottom: 36px; } .nav-phone { font-size: 15px; } }
-@media screen and (max-width: 479px) { .hero-title { font-size: 34px; } .hero-dot { display: none; } .hero-features { column-gap: 16px; } }
+@media screen and (max-width: 991px) { .hero { min-height: 760px; } .nav-menu { display: none; } .hero-title { font-size: 42px; } }
+@media screen and (max-width: 767px) { .hero { min-height: 680px; } .hero-title { font-size: 32px; } .hero-logo { width: 140px; margin-bottom: 36px; } .nav-phone { font-size: 15px; } }
+@media screen and (max-width: 479px) { .hero-title { font-size: 26px; } .hero-dot { display: none; } .hero-features { column-gap: 16px; } }

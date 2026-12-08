@@ -2,7 +2,7 @@
 .bg-swoosh.is-cream { top: 62%; height: 460px; opacity: 0.6; }
 .club-inner { position: relative; z-index: 1; }
 .section-head { display: flex; flex-direction: column; align-items: center; max-width: 580px; margin-left: auto; margin-right: auto; margin-bottom: 52px; text-align: center; }
-.heading-xl.is-center { text-align: center; margin-bottom: 18px; }
+.heading-xl.is-center { text-align: center; margin-bottom: 10px; }
 .divider { width: 272px; height: auto; margin-bottom: 30px; }
 .body-lg.is-center { text-align: center; margin-bottom: 0; }
 .tiers { display: flex; justify-content: center; column-gap: 58px; row-gap: 32px; }
@@ -10,7 +10,7 @@
 .tier-name { padding-top: 14px; padding-bottom: 12px; font-size: 24px; line-height: 1.2; text-align: center; }
 .tier-inner { padding-top: 26px; padding-left: 24px; padding-right: 24px; padding-bottom: 18px; border-radius: 6px; background-color: var(--cream); }
 .tier-price-row { display: flex; align-items: baseline; column-gap: 6px; margin-bottom: 12px; }
-.tier-price { font-family: var(--font-heading); font-size: 46px; line-height: 1; }
+.tier-price { font-family: var(--font-heading); font-size: 32px; line-height: 1.3; }
 .tier-per { font-size: 17px; }
 .tier-desc { min-height: 51px; margin-top: 0; margin-bottom: 14px; font-size: 13px; line-height: 1.3; }
 .tier-rule { height: 1px; margin-bottom: 18px; background-color: var(--gold); opacity: 0.6; }

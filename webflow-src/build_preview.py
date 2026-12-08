@@ -18,6 +18,7 @@ doc = cdn.sub('assets/', doc)
 style = cdn.sub('assets/', style)
 head = """<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <style>
+@font-face{font-family:'TAN Aegean';src:url(TAN-Aegean-Regular.otf) format('opentype');font-weight:400}
 @font-face{font-family:'Open Sauce Sans';src:url(OpenSauceSans-400.woff2) format('woff2');font-weight:400}
 @font-face{font-family:'Open Sauce Sans';src:url(OpenSauceSans-500.woff2) format('woff2');font-weight:500}
 :root{--navy:#293148;--navy-light:#4B536A;--cream:#FFFCEE;--cream-dark:#F5F1DF;--sand:#ECE6C9;--gold:#D8C577;--gold-light:#E6D48C;--white:#FFFFFF;
