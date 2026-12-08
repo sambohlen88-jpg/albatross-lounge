@@ -12,6 +12,7 @@ All are scoped to the Home page. Reduced-motion visitors skip straight to the en
 | Home – Events reveal | Scroll, section top at 65% | events-panel slides in from left |
 | Home – Explore reveal | Scroll, section top at 70% | heading rises; explore-card stagger |
 | Home – Footer reveal | Scroll, footer-grid top at 90% | footer-col stagger |
+| Leagues – Reveal: League cards | Scroll, element top at 85% | each league-card (standings, fixtures, results) fades and rises 40px |
 | Card hover lift | Hover on price-card, tier, explore-card | lifts 8px, settles back on leave |
 
 When the hero video is added, keep it inside `.hero-bg` (or give the video element the
@@ -19,8 +20,8 @@ same position) so the zoom and parallax keep working.
 
 # Inner page interactions
 
-Scoped to Memberships, Darts & Pool, Events and Contact. Reduced-motion visitors skip to the
-end state.
+Scoped to Memberships, Darts & Pool, Events, Contact and Leagues (hero intro, section heads,
+step cards and contact grid). Reduced-motion visitors skip to the end state.
 
 | Interaction | Trigger | What moves |
 | --- | --- | --- |

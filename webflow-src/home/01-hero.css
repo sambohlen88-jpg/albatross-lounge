@@ -7,10 +7,10 @@
 .nav-inner { display: flex; align-items: center; justify-content: space-between; }
 .nav-brand { display: block; flex: 1 1 0px; }
 .nav-logo { display: block; width: 72px; height: auto; }
-.nav-menu { display: flex; align-items: center; column-gap: 26px; }
-.nav-link { font-size: 17px; line-height: 1.2; text-transform: uppercase; color: var(--white); text-decoration: none; letter-spacing: 0.01em; }
+.nav-menu { display: flex; align-items: center; column-gap: 20px; }
+.nav-link { font-size: 15px; line-height: 1.2; text-transform: uppercase; color: var(--white); text-decoration: none; letter-spacing: 0.01em; }
 .nav-link:hover { color: var(--gold); }
-.nav-phone { flex: 1 1 0px; text-align: right; font-size: 17px; color: var(--white); text-decoration: underline; }
+.nav-phone { flex: 1 1 0px; text-align: right; white-space: nowrap; font-size: 15px; color: var(--white); text-decoration: underline; }
 .nav-phone:hover { color: var(--gold); }
 .nav-toggle { display: none; flex-direction: column; justify-content: center; align-items: center; row-gap: 6px; width: 44px; height: 44px; margin-left: 14px; margin-right: -8px; text-decoration: none; cursor: pointer; }
 .nav-toggle-bar { display: block; width: 26px; height: 2px; border-radius: 2px; background-color: var(--white); }
@@ -36,6 +36,7 @@
 .button:hover { background-color: var(--white); }
 .button.is-gold { background-color: var(--gold); color: var(--white); }
 .button.is-gold:hover { background-color: var(--gold-light); color: var(--navy); }
+@media screen and (min-width: 1280px) { .nav-menu { column-gap: 26px; } .nav-link { font-size: 17px; } .nav-phone { font-size: 17px; } }
 @media screen and (max-width: 991px) { .hero { min-height: 760px; } .nav-menu { display: none; } .nav-toggle { display: flex; } .hero-title { font-size: 42px; } }
 @media screen and (max-width: 767px) { .hero { min-height: 680px; } .hero-title { font-size: 32px; } .hero-logo { width: 140px; margin-bottom: 36px; } .nav-phone { font-size: 15px; } }
 @media screen and (max-width: 479px) { .hero-title { font-size: 26px; } .hero-dot { display: none; } .hero-features { column-gap: 16px; } }

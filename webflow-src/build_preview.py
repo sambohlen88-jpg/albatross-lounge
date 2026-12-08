@@ -9,7 +9,7 @@ here = os.path.dirname(os.path.abspath(__file__))
 cdn = re.compile(r"https://cdn\.prod\.website-files\.com/[0-9a-f]+/[0-9a-f]+_")
 read = lambda p: open(os.path.join(here, p)).read()
 home_css = [open(c).read() for c in sorted(glob.glob(os.path.join(here, 'home', '*.css')))]
-all_css = '\n'.join(home_css + [read('shared/inner.css')])
+all_css = '\n'.join(home_css + [read('shared/inner.css'), read('leagues/leagues.css')])
 home_hero = read('home/01-hero.html')
 nav = re.search(r'<nav class="nav">.*?</nav>', home_hero).group(0)
 footer = read('home/06-footer.html').strip()
@@ -29,7 +29,8 @@ document.querySelector('.nav-toggle').onclick=function(e){e.preventDefault();m.s
 document.querySelector('.nav-close').onclick=function(e){e.preventDefault();m.style.display='none'};
 </script>"""
 pages = {'home': 'index.html', 'memberships': 'memberships.html', 'darts-pool': 'darts-pool.html',
-         'events': 'events.html', 'contact': 'contact.html'}
+         'events': 'events.html', 'contact': 'contact.html',
+         'leagues': 'leagues.html'}
 for folder, out in pages.items():
     parts = [open(p).read() for p in sorted(glob.glob(os.path.join(here, folder, '*.html')))]
     if folder != 'home':
@@ -37,6 +38,8 @@ for folder, out in pages.items():
     first = parts[0].rstrip().replace('<!--NAV-->', nav)
     assert first.endswith('</div>')
     doc = first[:-6] + '\n'.join(parts[1:]) + '</div>'
+    if folder == 'leagues':
+        doc = doc.replace('<div class="league-data"></div>', '<div class="league-data">' + read('leagues/embed/sample-data.html') + read('leagues/embed/league-embed.html') + '</div>')
     doc = cdn.sub('assets/', doc)
     doc = re.sub(r'href="/([a-z-]*)"', lambda m: 'href="%s"' % ((m.group(1) + '.html') if m.group(1) else 'index.html'), doc)
     open(os.path.join(here, 'preview', out), 'w').write(
