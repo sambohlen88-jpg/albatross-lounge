@@ -31,3 +31,16 @@ end state.
 
 Webflow allows only one scroll trigger per interaction, which is why each revealed class has
 its own interaction.
+
+# Mobile menu
+
+Site-wide, so the menu works on every page.
+
+| Interaction | Trigger | What happens |
+| --- | --- | --- |
+| Mobile menu – open | Click `.nav-toggle` | sets `.mobile-menu` to display flex and `body` overflow hidden; panel fades in (0.35s); links rise 20px with a 0.05s stagger; call link fades in |
+| Mobile menu – close | Click `.nav-close` | panel fades out (0.3s); `body` overflow back to visible; panel set to display none |
+
+The hero intro "nav drops in" actions on Home and the inner pages target `.nav-inner`. A
+transform on `.nav` itself would make the fixed panel position against the nav instead of
+the screen. The local preview uses a small script in place of these two interactions.

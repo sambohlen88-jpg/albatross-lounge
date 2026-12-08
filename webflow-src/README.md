@@ -19,21 +19,42 @@ matching Webflow pages (slugs `/memberships`, `/darts-pool`, `/events`, `/contac
 Their shared CSS is `shared/inner.css`. Each page is wrapped in `.page-wrapper` and uses the
 site-wide **Nav** and **Footer** components (`<!--NAV-->` marks where the Nav instance sits;
 the build script injects the home nav markup there for the local preview).
-The Play Golf page has not been built yet; its nav and footer links still point to `#`.
+The Play Golf page has not been built yet; its nav, mobile menu and footer links still point to `#`.
 
-The HTML here keeps `href="#"` for links that were set in Webflow afterwards:
+## Links
 
-| Page | Link | Goes to |
+The HTML here uses the Webflow page paths; the build script rewrites them to the preview
+files. In Webflow they are set as page links (Memberships' Compare button is a `#tiers` URL).
+
+| Where | Button | Goes to |
 | --- | --- | --- |
-| Nav / Footer (all pages) | Home, Memberships, Darts & Pool, Events, Contact | the matching page |
-| Memberships hero | Compare Memberships | `#tiers` (the `.anchor` div at the top of the tiers section) |
-| Memberships hero | Talk To Our Team | Contact page |
-| Darts & Pool hero and CTA | Plan An Event | Events page |
-| Events hero | View Packages / Enquire Now | `#packages` / `#enquire` |
+| Nav, mobile menu, footer (all pages) | Home, Memberships, Darts & Pool, Events, Contact | the matching page |
+| Home hero | Join The Club | Memberships |
+| Home Trackman | Members price card | Memberships |
+| Home membership | Select Club / Gold / Platinum | Memberships |
+| Home events | Book Your Event / Contact Our Team | Events / Contact |
+| Home explore | Book Online (both cards) | Darts & Pool |
+| Memberships hero | Compare Memberships / Talk To Our Team | `#tiers` / Contact |
+| Memberships tiers and CTA | Select … Membership, Join The Club | Contact |
+| Darts & Pool hero and CTA | Plan An Event | Events |
+| Events hero and packages | View Packages / Enquire Now | `#packages` / `#enquire` |
+
+Still `#`, waiting on the Play Golf page or a booking system: Book A Sim, Book A Simulator,
+the public price card, Play Golf links, Book AR Darts, Book A Table, Book Online
+(Darts & Pool), View The Menu, Get Directions, email and social links.
+
+## Mobile menu
+
+Below 991px the nav links hide and a menu button (`.nav-toggle`, three bars) shows next to
+the phone number. It opens `.mobile-menu`, a full-screen navy panel inside the Nav component
+with the logo, a close button (`.nav-close`), the six page links (`.mobile-link`) and a call
+link (`.mobile-phone`). `.nav` sits at z-index 10 and the panel at 100. The panel is
+`position: fixed`, so no ancestor of it may be given a transform: the hero intro animations
+move `.nav-inner`, not `.nav`.
 
 Forms (Events enquiry, Contact) post to Webflow forms named "Event Enquiry" and "Contact".
 Their success and error messages use `.form-success` and `.form-error`.
 
 Still placeholders: prices shown as `[$XX]`, opening hours, street address, email,
-booking links (Book Online, Book AR Darts, Join The Club, tier buttons), map embed
+booking links (see Links above), map embed
 and section photos.

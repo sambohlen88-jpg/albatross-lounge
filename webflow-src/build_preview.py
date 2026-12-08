@@ -1,7 +1,9 @@
 """Assemble webflow-src/<page>/*.html|css into local preview pages.
 CDN asset URLs are mapped to local copies in preview/assets.
 Inner pages use <!--NAV--> as the spot for the shared nav component; the
-shared footer component is appended after the last section."""
+shared footer component is appended after the last section.
+Webflow page paths (/memberships etc.) are mapped to the preview files, and a small
+script stands in for the IX3 mobile-menu open/close interactions."""
 import glob, os, re
 here = os.path.dirname(os.path.abspath(__file__))
 cdn = re.compile(r"https://cdn\.prod\.website-files\.com/[0-9a-f]+/[0-9a-f]+_")
@@ -20,6 +22,12 @@ head = """<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport"
 --font-heading:'TAN Aegean','Times New Roman',Georgia,serif;--font-body:'Open Sauce Sans',Arial,sans-serif}
 *{box-sizing:border-box} body{margin:0} img{max-width:100%;vertical-align:middle} h1,h2,h3{margin:0}
 """
+# Stand-in for the IX3 "Mobile menu – open/close" interactions.
+menu_js = """<script>
+var m=document.querySelector('.mobile-menu');
+document.querySelector('.nav-toggle').onclick=function(e){e.preventDefault();m.style.display='flex';document.body.style.overflow='hidden'};
+document.querySelector('.nav-close').onclick=function(e){e.preventDefault();m.style.display='none';document.body.style.overflow=''};
+</script>"""
 pages = {'home': 'index.html', 'memberships': 'memberships.html', 'darts-pool': 'darts-pool.html',
          'events': 'events.html', 'contact': 'contact.html'}
 for folder, out in pages.items():
@@ -30,6 +38,7 @@ for folder, out in pages.items():
     assert first.endswith('</div>')
     doc = first[:-6] + '\n'.join(parts[1:]) + '</div>'
     doc = cdn.sub('assets/', doc)
+    doc = re.sub(r'href="/([a-z-]*)"', lambda m: 'href="%s"' % ((m.group(1) + '.html') if m.group(1) else 'index.html'), doc)
     open(os.path.join(here, 'preview', out), 'w').write(
-        head + cdn.sub('assets/', all_css) + '\n</style></head><body>' + doc + '</body></html>')
+        head + cdn.sub('assets/', all_css) + '\n</style></head><body>' + doc + menu_js + '</body></html>')
     print('ok', out, len(parts), 'parts')
