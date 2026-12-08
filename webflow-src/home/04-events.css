@@ -1,0 +1,9 @@
+.section-events { position: relative; padding-top: 100px; padding-bottom: 140px; background-color: var(--navy); background-image: linear-gradient(90deg, rgba(20,24,38,0.35) 0%, rgba(20,24,38,0) 60%), url('https://cdn.prod.website-files.com/6b17d339289e26848f5b07be/6b17d7ccf9cdf11ef92e9487_private-events.webp'); background-size: auto, cover; background-position: 0px 0px, 50% 50%; color: var(--white); }
+.events-panel { width: 562px; max-width: 100%; padding-top: 48px; padding-bottom: 34px; padding-left: 40px; padding-right: 40px; border: 1px solid rgba(255,255,255,0.22); border-radius: 6px; background-color: rgba(41,49,72,0.35); backdrop-filter: blur(14px); }
+.heading-xl.is-gold { color: var(--gold); margin-bottom: 22px; }
+.events-list { display: grid; grid-template-columns: max-content max-content; column-gap: 18px; row-gap: 18px; margin-top: 0; margin-bottom: 30px; padding-left: 0; list-style-type: none; }
+.events-item { padding-left: 28px; background-image: url('https://cdn.prod.website-files.com/6b17d339289e26848f5b07be/6b17d7cbe41ae4340a5e7b4b_icon-golf-ball.png'); background-repeat: no-repeat; background-position: 0px 3px; background-size: 14px 14px; font-size: 17px; line-height: 1.2; }
+.events-actions { display: flex; flex-wrap: wrap; align-items: center; column-gap: 26px; row-gap: 16px; }
+.text-link { color: var(--white); font-size: 15px; text-decoration: underline; }
+.text-link:hover { color: var(--gold); }
+@media screen and (max-width: 767px) { .section-events { padding-top: 72px; padding-bottom: 72px; } .events-panel { padding-top: 32px; padding-left: 24px; padding-right: 24px; } .events-list { grid-template-columns: 1fr; } }

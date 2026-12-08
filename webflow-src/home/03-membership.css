@@ -1,0 +1,27 @@
+.section-club { position: relative; overflow: hidden; padding-top: 96px; padding-bottom: 80px; background-color: var(--cream); color: var(--navy); }
+.bg-swoosh.is-cream { top: 62%; height: 460px; opacity: 0.6; }
+.club-inner { position: relative; z-index: 1; }
+.section-head { display: flex; flex-direction: column; align-items: center; max-width: 580px; margin-left: auto; margin-right: auto; margin-bottom: 52px; text-align: center; }
+.heading-xl.is-center { text-align: center; margin-bottom: 18px; }
+.divider { width: 272px; height: auto; margin-bottom: 30px; }
+.body-lg.is-center { text-align: center; margin-bottom: 0; }
+.tiers { display: flex; justify-content: center; column-gap: 58px; row-gap: 32px; }
+.tier { width: 348px; padding-left: 14px; padding-right: 14px; padding-bottom: 16px; border: 1px solid #E6E0C6; border-radius: 6px; background-color: var(--cream-dark); }
+.tier-name { padding-top: 14px; padding-bottom: 12px; font-size: 24px; line-height: 1.2; text-align: center; }
+.tier-inner { padding-top: 26px; padding-left: 24px; padding-right: 24px; padding-bottom: 18px; border-radius: 6px; background-color: var(--cream); }
+.tier-price-row { display: flex; align-items: baseline; column-gap: 6px; margin-bottom: 12px; }
+.tier-price { font-family: var(--font-heading); font-size: 46px; line-height: 1; }
+.tier-per { font-size: 17px; }
+.tier-desc { min-height: 51px; margin-top: 0; margin-bottom: 14px; font-size: 13px; line-height: 1.3; }
+.tier-rule { height: 1px; margin-bottom: 18px; background-color: var(--gold); opacity: 0.6; }
+.tick-list { margin-top: 0; margin-bottom: 20px; padding-left: 0; list-style-type: none; }
+.tick-item { margin-bottom: 12px; padding-left: 24px; background-image: url('https://cdn.prod.website-files.com/6b17d339289e26848f5b07be/6b17d7cbe41ae4340a5e7b4b_icon-golf-ball.png'); background-repeat: no-repeat; background-position: 0px 3px; background-size: 14px 14px; font-size: 15px; line-height: 1.35; }
+.tier-button { display: block; width: 100%; padding-top: 15px; padding-bottom: 15px; padding-left: 12px; padding-right: 12px; border-radius: 3px; background-color: var(--navy); color: var(--white); font-size: 15px; line-height: 1.3; text-align: center; text-decoration: none; transition: background-color 200ms ease, color 200ms ease; }
+.tier-button:hover { background-color: var(--navy-light); }
+.tier-button.is-gold { background-color: var(--gold); color: var(--white); }
+.tier-button.is-gold:hover { background-color: var(--gold-light); color: var(--navy); }
+.tier.is-platinum { border-color: var(--navy-light); background-color: var(--navy-light); color: var(--white); }
+.tier-inner.is-dark { background-color: var(--navy); }
+.tier-rule.is-light { background-color: var(--white); opacity: 0.25; }
+@media screen and (max-width: 991px) { .tiers { flex-wrap: wrap; column-gap: 24px; } .tier { width: 340px; } }
+@media screen and (max-width: 767px) { .section-club { padding-top: 72px; padding-bottom: 64px; } .tier { width: 100%; } }
