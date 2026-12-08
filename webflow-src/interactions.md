@@ -16,3 +16,18 @@ All are scoped to the Home page. Reduced-motion visitors skip straight to the en
 
 When the hero video is added, keep it inside `.hero-bg` (or give the video element the
 same position) so the zoom and parallax keep working.
+
+# Inner page interactions
+
+Scoped to Memberships, Darts & Pool, Events and Contact. Reduced-motion visitors skip to the
+end state.
+
+| Interaction | Trigger | What moves |
+| --- | --- | --- |
+| Inner pages – Hero intro | Page load | page-hero-bg zooms 1.12 → 1 (2.4s); nav drops in; page-title rises word by word; page-lead fades up |
+| Inner pages – Reveal: *class* (9 interactions) | Scroll, element top at 85% | each section-head, step-card, stat, tier, split, faq-item, cta-inner, contact-grid and map-placeholder fades and rises 40px as it enters |
+| Card hover lift | Hover | now site-wide, so the Memberships tiers lift too |
+| Footer reveal | Scroll | now set on the Footer component, so it runs on every page |
+
+Webflow allows only one scroll trigger per interaction, which is why each revealed class has
+its own interaction.
