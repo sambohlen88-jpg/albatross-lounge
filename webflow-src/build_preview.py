@@ -1,21 +1,16 @@
-"""Assemble webflow-src/home/*.html|css into a local preview page.
-CDN asset URLs are mapped to local copies in preview/assets."""
+"""Assemble webflow-src/<page>/*.html|css into local preview pages.
+CDN asset URLs are mapped to local copies in preview/assets.
+Inner pages use <!--NAV--> as the spot for the shared nav component; the
+shared footer component is appended after the last section."""
 import glob, os, re
 here = os.path.dirname(os.path.abspath(__file__))
-parts = sorted(glob.glob(os.path.join(here, 'home', '*.html')))
-html, css = [], []
-for p in parts:
-    html.append(open(p).read())
-    c = p[:-5] + '.css'
-    if os.path.exists(c):
-        css.append(open(c).read())
-first = html[0].rstrip()
-assert first.endswith('</div>')
-doc = first[:-6] + '\n'.join(html[1:]) + '</div>'
-style = '\n'.join(css)
 cdn = re.compile(r"https://cdn\.prod\.website-files\.com/[0-9a-f]+/[0-9a-f]+_")
-doc = cdn.sub('assets/', doc)
-style = cdn.sub('assets/', style)
+read = lambda p: open(os.path.join(here, p)).read()
+home_css = [open(c).read() for c in sorted(glob.glob(os.path.join(here, 'home', '*.css')))]
+all_css = '\n'.join(home_css + [read('shared/inner.css')])
+home_hero = read('home/01-hero.html')
+nav = re.search(r'<nav class="nav">.*?</nav>', home_hero).group(0)
+footer = read('home/06-footer.html').strip()
 head = """<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <style>
 @font-face{font-family:'TAN Aegean';src:url(TAN-Aegean-Regular.otf) format('opentype');font-weight:400}
@@ -25,5 +20,16 @@ head = """<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport"
 --font-heading:'TAN Aegean','Times New Roman',Georgia,serif;--font-body:'Open Sauce Sans',Arial,sans-serif}
 *{box-sizing:border-box} body{margin:0} img{max-width:100%;vertical-align:middle} h1,h2,h3{margin:0}
 """
-open(os.path.join(here, 'preview', 'index.html'), 'w').write(head + style + '\n</style></head><body>' + doc + '</body></html>')
-print('ok', len(parts), 'sections')
+pages = {'home': 'index.html', 'memberships': 'memberships.html', 'darts-pool': 'darts-pool.html',
+         'events': 'events.html', 'contact': 'contact.html'}
+for folder, out in pages.items():
+    parts = [open(p).read() for p in sorted(glob.glob(os.path.join(here, folder, '*.html')))]
+    if folder != 'home':
+        parts.append(footer)
+    first = parts[0].rstrip().replace('<!--NAV-->', nav)
+    assert first.endswith('</div>')
+    doc = first[:-6] + '\n'.join(parts[1:]) + '</div>'
+    doc = cdn.sub('assets/', doc)
+    open(os.path.join(here, 'preview', out), 'w').write(
+        head + cdn.sub('assets/', all_css) + '\n</style></head><body>' + doc + '</body></html>')
+    print('ok', out, len(parts), 'parts')
