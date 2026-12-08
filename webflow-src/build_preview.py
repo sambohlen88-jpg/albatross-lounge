@@ -25,8 +25,8 @@ head = """<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport"
 # Stand-in for the IX3 "Mobile menu – open/close" interactions.
 menu_js = """<script>
 var m=document.querySelector('.mobile-menu');
-document.querySelector('.nav-toggle').onclick=function(e){e.preventDefault();m.style.display='flex';document.body.style.overflow='hidden'};
-document.querySelector('.nav-close').onclick=function(e){e.preventDefault();m.style.display='none';document.body.style.overflow=''};
+document.querySelector('.nav-toggle').onclick=function(e){e.preventDefault();m.style.display='flex'};
+document.querySelector('.nav-close').onclick=function(e){e.preventDefault();m.style.display='none'};
 </script>"""
 pages = {'home': 'index.html', 'memberships': 'memberships.html', 'darts-pool': 'darts-pool.html',
          'events': 'events.html', 'contact': 'contact.html'}

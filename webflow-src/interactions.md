@@ -38,9 +38,11 @@ Site-wide, so the menu works on every page.
 
 | Interaction | Trigger | What happens |
 | --- | --- | --- |
-| Mobile menu – open | Click `.nav-toggle` | sets `.mobile-menu` to display flex and `body` overflow hidden; panel fades in (0.35s); links rise 20px with a 0.05s stagger; call link fades in |
-| Mobile menu – close | Click `.nav-close` | panel fades out (0.3s); `body` overflow back to visible; panel set to display none |
+| Mobile menu – open | Click `.nav-toggle` | sets `.mobile-menu` to display flex; panel fades in (0.35s); links rise 20px with a 0.05s stagger; call link fades in |
+| Mobile menu – close | Click `.nav-close` | panel fades out (0.3s); panel set to display none |
 
 The hero intro "nav drops in" actions on Home and the inner pages target `.nav-inner`. A
 transform on `.nav` itself would make the fixed panel position against the nav instead of
-the screen. The local preview uses a small script in place of these two interactions.
+the screen. Don't add a Set action on `body` either (an earlier scroll lock did): IX3 gives
+the target a `translate3d` transform, which stretched the menu to the full page height and
+pushed the links off-screen. The panel uses `overscroll-behavior: contain` instead. The local preview uses a small script in place of these two interactions.
